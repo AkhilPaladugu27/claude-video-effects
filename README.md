@@ -186,7 +186,8 @@ Say it in plain English and Claude fills it in. These are the parts each effect 
 ## Get the best result
 
 - Shoot vertical, face the camera, and leave some space above your head.
-- Keep each effect short: 2 to 4 seconds.
+- Keep each effect short: 2 to 4 seconds (10 at most).
+- Write the on-screen text in English letters. The fonts have no Telugu or Hindi letters.
 - The cut-out runs on your CPU, so one effect takes a minute or more.
 - Watch it before you post. Edges near hair, hands or a mic can be rough.
 - The text in the previews is example text. Use your own real numbers.

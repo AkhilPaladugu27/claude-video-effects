@@ -157,6 +157,12 @@ def big_word(text, width=990, height=330, top=WHITE, bottom=LIME):
     return shadowed(img, 24, 120, 8)
 
 
+def room_above(head, top=140):
+    """Height for a headline so the head hides only its lower third."""
+    hair = head[1] - head[2] * 0.72
+    return int(max(210, min(330, (hair - top) / 0.68)))
+
+
 def shade_top(img, amount, depth=0.55):
     a = np.clip(1 - np.linspace(0, 1, H) / depth, 0, 1)[:, None] * 255 * amount
     s = blank(colour=INK + (0,))
@@ -178,8 +184,8 @@ def below_chin(cy, fh, height, margin=160):
 def behind_word(t, rgb, m, head, o):
     k = ease(t / 0.55)
     img = shade_top(video(rgb), 0.55 * k)
-    word = big_word(o.t[0].upper())
-    y = 130 + (word.height - 96) / 2 + (1 - k) * 420
+    word = big_word(o.t[0].upper(), height=room_above(head, 140))
+    y = 140 + (word.height - 96) / 2 + (1 - k) * 420
     paste_c(img, word, W / 2, y, scale=1 + 0.04 * t / o.dur, alpha=clamp(t / 0.3))
     if len(o.t) > 1:
         k2 = ease((t - 0.45) / 0.4)
@@ -194,7 +200,7 @@ def count_up(t, rgb, m, head, o):
     img = shade_top(video(rgb), 0.65 * ease(t / 0.4))
     run = o.dur * 0.55
     text = f"{int(o.to * ease(t / run)):,}"
-    num = big_word(text, top=LIME, bottom=LIME)
+    num = big_word(text, height=room_above(head, 110), top=LIME, bottom=LIME)
     pop = 1 + 0.08 * math.sin(math.pi * clamp((t - run) / 0.3))
     paste_c(img, num, W / 2, 110 + (num.height - 96) / 2, scale=pop, alpha=clamp(t / 0.2))
     img = Image.alpha_composite(img, person_layer(rgb, m))
@@ -210,8 +216,8 @@ def orbit(t, rgb, m, head, o):
     for i, word in enumerate(o.t):
         a = t * 1.7 + i * 2 * math.pi / len(o.t)
         depth = math.sin(a)  # +1 in front of the chest, -1 behind the head
-        x = cx + math.cos(a) * 340
-        y = cy + fh * 0.45 + depth * fh * 0.95
+        x = cx + math.cos(a) * max(360, fh * 0.9)
+        y = max(130, cy + fh * 0.2 + depth * fh * 1.2)  # the far side passes above the head
         s = (1.0 + 0.12 * depth) * out_back((t - i * 0.08) / 0.45)
         label = pill(word, LIME if i % 2 == 0 else WHITE)
         x = max(label.width * 0.57 + 16, min(W - label.width * 0.57 - 16, x))
@@ -251,7 +257,12 @@ def glass_chart(t, rgb, m, head, o):
     frame = Image.fromarray(rgb)
     img = frame.convert("RGBA")
     rows = [r.rpartition(":") for r in o.t[1:]][:4]
-    bars = [(n, float(v)) for n, _, v in rows]
+    try:
+        bars = [(n, float(v.replace(",", ""))) for n, _, v in rows]
+    except ValueError:
+        bars = []
+    if not bars or min(v for _, v in bars) < 0:
+        sys.exit('glass-chart needs --text "Title|Name:number|Name:number"')
     cw, ch = 940, 190 + 112 * len(bars)
     x0, y0 = (W - cw) // 2, below_chin(cy, fh, ch)
     c = glass(frame, (x0, y0, x0 + cw, y0 + ch), 48)
@@ -592,6 +603,8 @@ def main():
     ap.add_argument("--to", type=int, default=18000, help="target number for count-up")
     ap.add_argument("--still", help="save one check picture instead of a video")
     a = ap.parse_args()
+    if not 0 < a.dur <= 10:
+        sys.exit("--dur must be between 0 and 10 seconds; an effect is short")
     if a.effect == "list":
         for n, (_, text, what) in EFFECTS.items():
             print(f"{n:16} {what}. Default text: {text}")
