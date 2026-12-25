@@ -15,7 +15,7 @@ No After Effects. No CapCut layers. No green screen.</p>
 ## How it works
 
 1. Drop your video into Claude Code.
-2. Type the effect and say when, for example `/akhil-fx behind-word at 2 seconds, the word FREE`.
+2. Type the effect and say when, for example `/behind-word at 2 seconds, the word FREE`.
 3. Claude checks one frame, then saves a new video. Your original stays as it was.
 
 ## The 15 effects
@@ -31,19 +31,19 @@ Text and graphics go behind your head, so your face stays clear.
 <img src="assets/effects/behind-word.gif" width="250" alt="behind-word"><br>
 <b>1. behind-word</b><br>
 <sub>A huge word rises behind your head</sub><br>
-<code>/akhil-fx behind-word</code>
+<code>/behind-word</code>
 </td>
 <td align="center" valign="top" width="33%">
 <img src="assets/effects/magazine-cover.gif" width="250" alt="magazine-cover"><br>
 <b>2. magazine-cover</b><br>
 <sub>You become a magazine cover</sub><br>
-<code>/akhil-fx magazine-cover</code>
+<code>/magazine-cover</code>
 </td>
 <td align="center" valign="top" width="33%">
 <img src="assets/effects/count-up.gif" width="250" alt="count-up"><br>
 <b>3. count-up</b><br>
 <sub>A giant number counts up</sub><br>
-<code>/akhil-fx count-up</code>
+<code>/count-up</code>
 </td>
 </tr>
 <tr>
@@ -51,19 +51,19 @@ Text and graphics go behind your head, so your face stays clear.
 <img src="assets/effects/orbit.gif" width="250" alt="orbit"><br>
 <b>4. orbit</b><br>
 <sub>Words circle around you, behind and in front</sub><br>
-<code>/akhil-fx orbit</code>
+<code>/orbit</code>
 </td>
 <td align="center" valign="top" width="33%">
 <img src="assets/effects/clone-me.gif" width="250" alt="clone-me"><br>
 <b>5. clone-me</b><br>
 <sub>Two copies of you slide out</sub><br>
-<code>/akhil-fx clone-me</code>
+<code>/clone-me</code>
 </td>
 <td align="center" valign="top" width="33%">
 <img src="assets/effects/pop-out.gif" width="250" alt="pop-out"><br>
 <b>6. pop-out</b><br>
 <sub>Your head breaks out of the frame</sub><br>
-<code>/akhil-fx pop-out</code>
+<code>/pop-out</code>
 </td>
 </tr>
 </table>
@@ -78,19 +78,19 @@ The background reacts while you keep talking.
 <img src="assets/effects/neon-outline.gif" width="250" alt="neon-outline"><br>
 <b>7. neon-outline</b><br>
 <sub>A glowing line draws around you</sub><br>
-<code>/akhil-fx neon-outline</code>
+<code>/neon-outline</code>
 </td>
 <td align="center" valign="top" width="33%">
 <img src="assets/effects/cutout-sticker.gif" width="250" alt="cutout-sticker"><br>
 <b>8. cutout-sticker</b><br>
 <sub>Black and white room, torn paper outline</sub><br>
-<code>/akhil-fx cutout-sticker</code>
+<code>/cutout-sticker</code>
 </td>
 <td align="center" valign="top" width="33%">
 <img src="assets/effects/spotlight.gif" width="250" alt="spotlight"><br>
 <b>9. spotlight</b><br>
 <sub>The lights go out, you stay lit</sub><br>
-<code>/akhil-fx spotlight</code>
+<code>/spotlight</code>
 </td>
 </tr>
 </table>
@@ -105,19 +105,19 @@ For the part where you explain something.
 <img src="assets/effects/float-cards.gif" width="250" alt="float-cards"><br>
 <b>10. float-cards</b><br>
 <sub>Glass cards pop in around you</sub><br>
-<code>/akhil-fx float-cards</code>
+<code>/float-cards</code>
 </td>
 <td align="center" valign="top" width="33%">
 <img src="assets/effects/glass-chart.gif" width="250" alt="glass-chart"><br>
 <b>11. glass-chart</b><br>
 <sub>A chart grows under your chin</sub><br>
-<code>/akhil-fx glass-chart</code>
+<code>/glass-chart</code>
 </td>
 <td align="center" valign="top" width="33%">
 <img src="assets/effects/tick-list.gif" width="250" alt="tick-list"><br>
 <b>12. tick-list</b><br>
 <sub>A checklist ticks off</sub><br>
-<code>/akhil-fx tick-list</code>
+<code>/tick-list</code>
 </td>
 </tr>
 <tr>
@@ -125,19 +125,19 @@ For the part where you explain something.
 <img src="assets/effects/split-screen.gif" width="250" alt="split-screen"><br>
 <b>13. split-screen</b><br>
 <sub>A headline drops in and you move down</sub><br>
-<code>/akhil-fx split-screen</code>
+<code>/split-screen</code>
 </td>
 <td align="center" valign="top" width="33%">
 <img src="assets/effects/glow-card.gif" width="250" alt="glow-card"><br>
 <b>14. glow-card</b><br>
 <sub>You shrink into a glowing card</sub><br>
-<code>/akhil-fx glow-card</code>
+<code>/glow-card</code>
 </td>
 <td align="center" valign="top" width="33%">
 <img src="assets/effects/comment-type.gif" width="250" alt="comment-type"><br>
 <b>15. comment-type</b><br>
 <sub>A comment box types your keyword</sub><br>
-<code>/akhil-fx comment-type</code>
+<code>/comment-type</code>
 </td>
 </tr>
 </table>
@@ -146,19 +146,23 @@ For the part where you explain something.
 
 You need [Claude Code](https://claude.com/claude-code), Python 3.10 or newer and `ffmpeg`.
 
-Windows (PowerShell):
+Windows (PowerShell), run both lines:
 
 ```powershell
-git clone https://github.com/AkhilPaladugu27/claude-video-effects "$HOME\.claude\skills\akhil-fx"
+git clone https://github.com/AkhilPaladugu27/claude-video-effects "$HOME\.claude\video-effects"
+python "$HOME\.claude\video-effects\scripts\setup.py"
 ```
 
 Mac or Linux:
 
 ```bash
-git clone https://github.com/AkhilPaladugu27/claude-video-effects ~/.claude/skills/akhil-fx
+git clone https://github.com/AkhilPaladugu27/claude-video-effects ~/.claude/video-effects
+python3 ~/.claude/video-effects/scripts/setup.py
 ```
 
-Restart Claude Code. On first use, Claude installs what it needs and downloads the person cut-out model (about 170 MB).
+Restart Claude Code. Each effect is now its own command: type `/` and the effect name, for example `/orbit`.
+
+The setup installs the Python packages, downloads the person cut-out model (about 170 MB) and adds 15 commands. If you already have a skill with the same name, it is left as it is.
 
 ## Your own words
 
@@ -179,8 +183,8 @@ Say it in plain English and Claude fills it in. These are the parts each effect 
 | `comment-type` | Your keyword and the line under it |
 
 ```
-/akhil-fx glass-chart at 10 seconds: Cost per month, Tool A 22, Tool B 11, This one 0
-/akhil-fx tick-list for 5 seconds: Setup, Install, Add voice, Publish
+/glass-chart at 10 seconds: Cost per month, Tool A 22, Tool B 11, This one 0
+/tick-list for 5 seconds: Setup, Install, Add voice, Publish
 ```
 
 ## Get the best result
